@@ -1,3 +1,4 @@
+from pose_coach import ANGLE_NAMES, POSE_NAMES
 import cv2
 import mediapipe as mp
 import numpy as np
@@ -149,7 +150,7 @@ while cap.isOpened():
                 last_confidence = confidence
                 last_angle_differences = angle_differences
                 last_angle_differences = sorted(last_angle_differences, key=abs, reverse=True)
-                print(last_angle_differences[0],last_predicted_pose)
+                print(last_angle_differences[0], POSE_NAMES[last_predicted_pose])
             else:
                 last_predicted_pose = "Body not fully visible"
                 last_confidence = 0.0
@@ -159,13 +160,13 @@ while cap.isOpened():
 
     # Display the last predicted pose, confidence, and problematic angles
     if last_predicted_pose:
-        text = f"Pose: {last_predicted_pose} | Confidence: {last_confidence:.2f}"
+        text = f"Pose: {POSE_NAMES.get(last_predicted_pose, last_predicted_pose)} | Confidence: {last_confidence:.2f}"
         cv2.putText(image, text, (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 0), 2)
 
         if last_angle_differences is not None:
             # Get the indices of the top 3 problematic angles by absolute magnitude
             problematic_indices = np.argsort(np.abs(last_angle_differences[0]))[::-1] # Get indices of the top 3 angles
-            text_lines = ["Problematic Angles:"]  # Use a list to store each line
+            text_lines = ["Angle differences"]  # Use a list to store each line
 
             for i in problematic_indices:
                 angle_name = angle_names.get(i, f"Angle {i}")
@@ -177,7 +178,7 @@ while cap.isOpened():
                     continue  # Skip this angle unless the pose is UtkataKonasana
                 
                 # Append the angle name and its difference to the list
-                text_lines.append(f"{angle_name} ({last_angle_differences[0][i]:.2f})")
+                text_lines.append(f"{ANGLE_NAMES[i]} ({last_angle_differences[0][i]:.2f})")
             
             # Render each line of text on the image
             for idx, line in enumerate(text_lines):

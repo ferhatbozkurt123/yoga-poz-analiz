@@ -1,3 +1,4 @@
+from pose_coach import ANGLE_NAMES, POSE_NAMES
 import cv2
 import mediapipe as mp
 import numpy as np
@@ -181,9 +182,9 @@ def process_frame(image):
                                 continue  # Skip this angle unless the pose is UtkataKonasana
                             
                             if angle_diff < 0:
-                                feedback.append(f"Decrease angle of {angle_name} by {abs(angle_diff):.2f} degrees")
+                                feedback.append(f"{ANGLE_NAMES[i]} is {abs(angle_diff):.1f} degrees below reference")
                             else:
-                                feedback.append(f"Increase angle of {angle_name} by {abs(angle_diff):.2f} degrees")
+                                feedback.append(f"{ANGLE_NAMES[i]} is {abs(angle_diff):.1f} degrees above reference")
                 else:
                     last_predicted_pose = "No pose detected"
                     last_confidence = 0.0
@@ -203,7 +204,7 @@ def process_frame(image):
     # Display the last predicted pose, confidence, and problematic angles on the right side
     if last_predicted_pose:
         # Pose and Confidence Text
-        text = f"Pose: {last_predicted_pose}"
+        text = f"Pose: {POSE_NAMES.get(last_predicted_pose, last_predicted_pose)}"
         cv2.putText(display_frame, text, (video_width + 10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 0), 2)
         
         confidence_text = f"Confidence: {last_confidence:.2f}"

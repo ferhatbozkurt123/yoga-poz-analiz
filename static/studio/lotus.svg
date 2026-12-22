@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 44" fill="none">
+  <circle cx="24" cy="5.5" r="3.3" fill="#c36740"/>
+  <g fill="#185d50">
+    <path d="M24 37C14 28 16 18 24 10c8 8 10 18 0 27Z"/>
+    <path id="petal" d="M20 37C10 34 5 27 6 16c3.5 1 7 3.5 9 6.5-.7 5 1.2 10 5 14.5Zm0 2C9 40 3 35 1 27c2 0 3.5.5 5 1.5C8 33 13 37 20 39Z"/>
+    <use href="#petal" transform="translate(48) scale(-1 1)"/>
+  </g>
+</svg>
