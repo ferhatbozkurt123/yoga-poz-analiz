@@ -44,8 +44,10 @@ function trackCamera({video, preview, fps, signal, predict, onResult, onError}) 
     waiting = false;
     const captured = performance.now();
     try {
-      const width = Math.min(640, video.videoWidth);
-      const height = Math.round(video.videoHeight * width / video.videoWidth);
+      // Limit the long edge in either orientation without enlarging small frames.
+      const scale = Math.min(1, 640 / Math.max(video.videoWidth, video.videoHeight));
+      const width = Math.round(video.videoWidth * scale);
+      const height = Math.round(video.videoHeight * scale);
       if (width !== input.width || height !== input.height || width !== preview.width || height !== preview.height) {
         input.width = preview.width = width;
         input.height = preview.height = height;
