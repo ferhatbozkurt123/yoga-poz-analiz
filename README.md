@@ -4,7 +4,17 @@ YogaAI recognizes eight yoga poses from a live camera, an uploaded photo or a sa
 
 ## Run the studio
 
-Run these commands from the folder containing `web_app.py`, the trained model and the dataset folders. The local macOS setup uses Python 3.11.
+Run the commands for your platform from the folder containing `web_app.py`, the trained model and the dataset folders.
+
+### Windows (PowerShell, Python 3.12)
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m flask --app web_app run --host 127.0.0.1 --port 5001
+```
+
+### macOS (Python 3.11)
 
 ```sh
 python3.11 -m venv .venv
@@ -13,7 +23,9 @@ python -m pip install -r requirements-mac.txt
 python -m flask --app web_app run --host 127.0.0.1 --port 5001
 ```
 
-Open [YogaAI Studio](http://127.0.0.1:5001/#studio). Keep the terminal open during practice. Press Ctrl+C to stop the server. On other platforms, the original dependency list is in `requirements.txt`. On Windows, use `.venv\Scripts\activate` to activate the environment.
+### Open the studio
+
+Open [YogaAI Studio](http://127.0.0.1:5001/#studio). Keep the terminal open during practice. Press Ctrl+C to stop the server. To start it again on Windows, run just the Flask command from the project folder.
 
 Running `python web_app.py` instead launches the browser automatically and listens on all network interfaces. Use the loopback command above for a session limited to this computer.
 
